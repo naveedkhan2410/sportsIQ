@@ -24,10 +24,10 @@ export const footballQuestions: SportQuestions = {
       ['At which World Cup were yellow and red cards introduced?', '1970', '1962', '1966', '1974'],
     ],
   },
-  international: {
+  worldcup: {
     easy: [
-      ["Who won the men's World Cup in 2022?", 'Argentina', 'France', 'Croatia', 'Brazil'],
-      ["Who won the men's World Cup in 2018?", 'France', 'Croatia', 'Belgium', 'Germany'],
+      ['Who won the men\'s World Cup in 2022?', 'Argentina', 'France', 'Croatia', 'Brazil'],
+      ['Who won the men\'s World Cup in 2018?', 'France', 'Croatia', 'Belgium', 'Germany'],
       ['Which country hosted the 2014 World Cup?', 'Brazil', 'South Africa', 'Germany', 'Russia'],
       ['How often is the World Cup held?', 'Every 4 years', 'Every 2 years', 'Every 3 years', 'Every 5 years'],
       ['Which country hosted the 2022 World Cup?', 'Qatar', 'UAE', 'Saudi Arabia', 'Russia'],
@@ -35,16 +35,62 @@ export const footballQuestions: SportQuestions = {
     medium: [
       ["Which team did Maradona's 'Hand of God' goal knock out in 1986?", 'England', 'West Germany', 'Belgium', 'Italy'],
       ['Who scored the winner in the 2010 World Cup final?', 'Andrés Iniesta', 'David Villa', 'Xavi', 'Fernando Torres'],
-      ['Who won Euro 2016?', 'Portugal', 'France', 'Germany', 'Wales'],
       ['Who won the Golden Boot at the 2022 World Cup?', 'Kylian Mbappé', 'Lionel Messi', 'Olivier Giroud', 'Julián Álvarez'],
       ['Which country hosted the first World Cup, in 1930?', 'Uruguay', 'Brazil', 'Italy', 'Argentina'],
+      ['Who captained France to the 1998 World Cup?', 'Didier Deschamps', 'Zinedine Zidane', 'Laurent Blanc', 'Marcel Desailly'],
     ],
     high: [
       ['How many goals did Just Fontaine score at the 1958 World Cup?', '13', '9', '11', '15'],
-      ['Who won Euro 2004?', 'Greece', 'Portugal', 'Czech Republic', 'France'],
-      ['Who won Euro 1992 after a late call-up?', 'Denmark', 'Sweden', 'Netherlands', 'Germany'],
       ['How many World Cup goals did Miroslav Klose score?', '16', '14', '15', '18'],
       ['In which city did Germany beat Brazil 7–1 in 2014?', 'Belo Horizonte', 'Rio de Janeiro', 'São Paulo', 'Brasília'],
+      ['Who scored a hat-trick in the 1966 final?', 'Geoff Hurst', 'Bobby Charlton', 'Martin Peters', 'Roger Hunt'],
+      ['Which country finished third at its first World Cup, in 1998?', 'Croatia', 'Jamaica', 'Japan', 'South Africa'],
+    ],
+  },
+  euros: {
+    easy: [
+      ['Who won Euro 2024?', 'Spain', 'England', 'France', 'Germany'],
+      ['Who won Euro 2020, played in 2021?', 'Italy', 'England', 'Spain', 'Denmark'],
+      ['Who won Euro 2012?', 'Spain', 'Italy', 'Germany', 'Portugal'],
+      ['Which country hosted Euro 2024?', 'Germany', 'France', 'Spain', 'Italy'],
+      ['Which body runs the Euros?', 'UEFA', 'FIFA', 'CONMEBOL', 'The IOC'],
+    ],
+    medium: [
+      ['Who won Euro 2016?', 'Portugal', 'France', 'Germany', 'Wales'],
+      ['Who scored the winner in the Euro 2016 final?', 'Eder', 'Cristiano Ronaldo', 'Nani', 'Renato Sanches'],
+      ['Who did Italy beat on penalties in the Euro 2020 final?', 'England', 'Spain', 'Belgium', 'Denmark'],
+      ['Who scored the winner in the Euro 2008 final?', 'Fernando Torres', 'David Villa', 'Xavi', 'Cesc Fàbregas'],
+      ['Who did Spain beat in the Euro 2024 final?', 'England', 'France', 'Germany', 'Netherlands'],
+    ],
+    high: [
+      ['Who won Euro 2004?', 'Greece', 'Portugal', 'Czech Republic', 'France'],
+      ['Who won Euro 1992 after a late call-up?', 'Denmark', 'Sweden', 'Netherlands', 'Germany'],
+      ['Who won the first Euros, in 1960?', 'Soviet Union', 'Yugoslavia', 'France', 'Czechoslovakia'],
+      ['Who won the 1976 final with a chipped penalty?', 'Antonín Panenka', 'Uli Hoeness', 'Ivo Viktor', 'Zdeněk Nehoda'],
+      ['How many goals did Michel Platini score at Euro 1984?', '9', '6', '7', '11'],
+    ],
+  },
+  copa: {
+    easy: [
+      ["Which continent's teams play for the Copa América?", 'South America', 'Africa', 'Asia', 'Europe'],
+      ['Who won the Copa América in 2021?', 'Argentina', 'Brazil', 'Chile', 'Uruguay'],
+      ['Who won the Copa América in 2024?', 'Argentina', 'Colombia', 'Uruguay', 'Brazil'],
+      ['Who won the Copa América in 2019?', 'Brazil', 'Peru', 'Argentina', 'Chile'],
+      ['Which body runs the Copa América?', 'CONMEBOL', 'UEFA', 'CAF', 'The AFC'],
+    ],
+    medium: [
+      ['Who won their first Copa América in 2015?', 'Chile', 'Ecuador', 'Venezuela', 'Peru'],
+      ['Which country hosted the 2016 centenary Copa América?', 'USA', 'Mexico', 'Chile', 'Brazil'],
+      ['Who scored the only goal of the 2021 final?', 'Ángel Di María', 'Lionel Messi', 'Lautaro Martínez', 'Rodrigo De Paul'],
+      ['Who did Argentina beat in the 2024 final?', 'Colombia', 'Uruguay', 'Brazil', 'Canada'],
+      ['Who scored the winner in the 2024 final?', 'Lautaro Martínez', 'Lionel Messi', 'Julián Álvarez', 'Ángel Di María'],
+    ],
+    high: [
+      ['In which year was the tournament first held?', '1916', '1910', '1924', '1930'],
+      ['Who won the Copa América in 2011?', 'Uruguay', 'Paraguay', 'Brazil', 'Argentina'],
+      ['Which country won its first title as host in 2001?', 'Colombia', 'Venezuela', 'Ecuador', 'Bolivia'],
+      ['How did Chile beat Argentina in both the 2015 and 2016 finals?', 'On penalties', 'In extra time', '1–0', '2–1'],
+      ['Which reigning Asian champions were guests in 2019?', 'Qatar', 'Australia', 'Saudi Arabia', 'South Korea'],
     ],
   },
   laliga: {

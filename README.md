@@ -37,7 +37,7 @@ In PowerShell, use `npm.cmd` in place of `npm` if scripts are blocked.
     src/components/ui/    reusable parts: buttons, header, stars, score markers
     src/components/scenes/  sport artwork and the play animations
     src/game/             quiz rules, with no interface code
-    src/data/             sports, categories, difficulty levels, sample questions
+    src/data/             sports, categories, teams, difficulty levels, sample questions
     src/services/         loading questions and saving the player (Supabase goes here)
     src/theme.ts          colours and fonts
     tests/                automated tests

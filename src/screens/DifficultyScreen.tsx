@@ -2,17 +2,17 @@ import { StyleSheet, View } from 'react-native';
 import { GameButton } from '../components/ui/GameButton';
 import { Screen } from '../components/ui/Screen';
 import { Star } from '../components/ui/Star';
-import { DIFFICULTIES, type Category, type Difficulty, type Sport } from '../data/catalog';
+import { DIFFICULTIES, type Difficulty, type Sport, type Topic } from '../data/catalog';
 import { color, sportTheme } from '../theme';
 
 type Props = {
-  sport: Sport; category: Category; stars: number; onBack: () => void; onPick: (d: Difficulty) => void;
+  sport: Sport; topic: Topic; stars: number; onBack: () => void; onPick: (d: Difficulty) => void;
 };
 
-export function DifficultyScreen({ sport, category, stars, onBack, onPick }: Props) {
+export function DifficultyScreen({ sport, topic, stars, onBack, onPick }: Props) {
   const t = sportTheme[sport.id];
   return (
-    <Screen sport={sport.id} title={category.name} onBack={onBack} stars={stars}>
+    <Screen sport={sport.id} title={topic.name} onBack={onBack} stars={stars}>
       <View style={styles.stack}>
         {DIFFICULTIES.map((d) => (
           <GameButton

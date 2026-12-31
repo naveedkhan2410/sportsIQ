@@ -25,11 +25,11 @@ The user's PC has about 4 GB of RAM. Run bundling and tests one at a time and ke
 - `src/screens/`: one file per screen
 - `src/components/ui/`: reusable parts. `src/components/scenes/`: sport artwork and play animations
 - `src/game/quiz.ts`: quiz rules, with no React code
-- `src/data/`: sports, categories, difficulty levels, sample questions
+- `src/data/`: sports, categories, teams, difficulty levels, sample questions
 - `src/services/`: loading questions and saving the player. Supabase goes here; screens never call it directly.
 - `tests/unit`, `tests/screens`, `tests/flow`
 
-To add a sport, follow the comment at the top of `src/data/catalog.ts`.
+To add a sport or a team, follow the comment at the top of `src/data/catalog.ts`.
 
 ## Product rules
 
@@ -37,7 +37,10 @@ To add a sport, follow the comment at the top of `src/data/catalog.ts`.
 - Stars per correct answer: Easy 1, Medium 2, High 3. They unlock nothing yet; keep that open.
 - No login. Ask for a name once, just before the first quiz, never on the first screen.
 - Players can change sport, category or difficulty at any time.
-- Planned: 50 new questions per category per day from a free LLM, checked by a second, different LLM, stored in Supabase.
+- Categories are split into International and Leagues tabs, with Generic above them. A category can open a list of teams. There are no Ashes or BG Trophy categories; those questions belong in Tests.
+- The first screen offers the last team the player finished a quiz on.
+- Planned: questions written by a free LLM and checked by a second, different LLM, stored in Supabase. Big categories get about 50 new questions a day. Teams build up to about 60 (20 per difficulty), then top up only when running low. One question can count for several topics, such as IPL and a team.
+- Starting teams: 12 Test nations, 10 IPL teams, 5 EPL and 3 La Liga clubs. BBL, PSL and national football teams come later.
 - Undecided, ask the user before building: unique names, and keeping stars after a reinstall or phone change. Settle this before a shared leaderboard goes live.
 
 ## Safety
@@ -45,7 +48,7 @@ To add a sport, follow the comment at the top of `src/data/catalog.ts`.
 - The GitHub repository is public. Never commit keys. `.env` files are ignored.
 - `EXPO_PUBLIC_*` values are readable by anyone with the app: only the Supabase URL and publishable key may go there. LLM keys and the Supabase secret key stay in Supabase.
 - A failed read of the saved player must never lead to saving over it.
-- Don't use official league logos or player photos.
+- Don't use official league logos, team badges or player photos. Teams are shown as shirts in their colours.
 
 ## Design
 

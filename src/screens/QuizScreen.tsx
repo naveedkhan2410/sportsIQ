@@ -5,18 +5,18 @@ import { GameButton } from '../components/ui/GameButton';
 import { PLAY_MS, PlayScene, type Play } from '../components/scenes/PlayScene';
 import { Scoreline, type Mark } from '../components/ui/Scoreline';
 import { Screen } from '../components/ui/Screen';
-import type { Category, Sport } from '../data/catalog';
+import type { Sport, Topic } from '../data/catalog';
 import { fillTimedOut, isCorrect, QUIZ_SECONDS, type Answer, type Question } from '../game/quiz';
 import { color, font, sportTheme } from '../theme';
 
 type Props = {
-  sport: Sport; category: Category; questions: Question[];
+  sport: Sport; topic: Topic; questions: Question[];
   onBack: () => void; onFinish: (answers: Answer[]) => void;
 };
 
 const FEEDBACK_MS = PLAY_MS + 450;
 
-export function QuizScreen({ sport, category, questions, onBack, onFinish }: Props) {
+export function QuizScreen({ sport, topic, questions, onBack, onFinish }: Props) {
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Answer[]>([]);
   const [msLeft, setMsLeft] = useState(QUIZ_SECONDS * 1000);
@@ -72,7 +72,7 @@ export function QuizScreen({ sport, category, questions, onBack, onFinish }: Pro
   const t = sportTheme[sport.id];
 
   return (
-    <Screen sport={sport.id} title={category.name} onBack={onBack}>
+    <Screen sport={sport.id} title={topic.name} onBack={onBack}>
       <View style={styles.status}>
         <Scoreline marks={marks} />
         <Text style={[styles.clock, hurry && { color: color.sun }]} accessibilityLabel={`${seconds} seconds left`}>{seconds}</Text>

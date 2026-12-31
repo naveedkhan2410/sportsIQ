@@ -62,7 +62,7 @@ test("the phone's back button steps back, then leaves the app from the first scr
   expect(await phoneBack()).toBe(true);
   expect(button(/^Easy/)).toBeTruthy();
   expect(await phoneBack()).toBe(true);
-  expect(button('IPL')).toBeTruthy();
+  expect(button('Tests')).toBeTruthy();
   expect(await phoneBack()).toBe(true);
   expect(button('Football')).toBeTruthy();
   expect(await phoneBack()).toBe(false);

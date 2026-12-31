@@ -6,8 +6,8 @@ import { createServer } from 'node:http';
 import { extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer-core';
-import { cricketQuestions } from '../../src/data/questions/cricket.ts';
 import { footballQuestions } from '../../src/data/questions/football.ts';
+import { iplTeamQuestions } from '../../src/data/questions/iplTeams.ts';
 
 const ROOT = fileURLToPath(new URL('../../dist', import.meta.url));
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.ttf': 'font/ttf', '.png': 'image/png' };
@@ -31,7 +31,7 @@ await new Promise((ready) => server.listen(0, '127.0.0.1', ready));
 const url = `http://127.0.0.1:${server.address().port}`;
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function play(browser, { sport, category, level, questions, each, timeout }) {
+async function play(browser, { sport, path, level, questions, each, timeout, shortcut }) {
   const context = await browser.createBrowserContext();
   const page = await context.newPage();
   const errors = [];
@@ -46,7 +46,7 @@ async function play(browser, { sport, category, level, questions, each, timeout 
 
   await page.goto(url);
   await tap(sport);
-  await tap(category);
+  for (const label of path) await tap(label);
   await tap(level);
   await (await page.waitForSelector('input')).type('Sam');
   await tap('Start quiz');
@@ -70,15 +70,17 @@ async function play(browser, { sport, category, level, questions, each, timeout 
   await page.reload();
   await see('Pick your sport, Sam');
   assert.ok(await page.$(`[aria-label="${right * each} stars"]`), 'stars survive a restart');
+  assert.equal(!!(await page.$('[aria-label^="Play "]')), !!shortcut, 'the team shortcut appears only after a team quiz');
+  if (shortcut) assert.ok(await page.$(`[aria-label="${shortcut}"]`));
   assert.deepEqual(errors, []);
-  console.log(`passed: ${sport}, ${category}, ${level}${timeout ? ', clock runs out' : ''}`);
+  console.log(`passed: ${sport}, ${path.join(', ')}, ${level}${timeout ? ', clock runs out' : ''}`);
 }
 
 const browser = await puppeteer.launch({ executablePath: browserPath, headless: true });
 try {
   const results = await Promise.allSettled([
-    play(browser, { sport: 'Cricket', category: 'IPL', level: 'High', each: 3, questions: cricketQuestions.ipl.high }),
-    play(browser, { sport: 'Football', category: 'EPL', level: 'Medium', each: 2, questions: footballQuestions.epl.medium, timeout: true }),
+    play(browser, { sport: 'Cricket', path: ['Leagues', 'IPL', 'Mumbai Indians'], level: 'High', each: 3, questions: iplTeamQuestions['ipl-mi'].high, shortcut: 'Play Mumbai Indians' }),
+    play(browser, { sport: 'Football', path: ['Leagues', 'EPL', 'All EPL'], level: 'Medium', each: 2, questions: footballQuestions.epl.medium, timeout: true }),
   ]);
   for (const r of results) if (r.status === 'rejected') { console.error('FAILED:', r.reason); process.exitCode = 1; }
 } finally {

@@ -4,12 +4,12 @@ import { GameButton } from '../components/ui/GameButton';
 import { Scoreline } from '../components/ui/Scoreline';
 import { Screen } from '../components/ui/Screen';
 import { Star } from '../components/ui/Star';
-import type { Category, Sport } from '../data/catalog';
+import type { Sport } from '../data/catalog';
 import { countCorrect, isCorrect, type Answer, type Question } from '../game/quiz';
 import { color, font, sportTheme } from '../theme';
 
 type Props = {
-  sport: Sport; category: Category; questions: Question[]; answers: Answer[]; earned: number; total: number;
+  sport: Sport; questions: Question[]; answers: Answer[]; earned: number; total: number;
   onAgain: () => void; onDifficulty: () => void; onCategory: () => void; onSport: () => void;
 };
 

@@ -32,6 +32,7 @@ export function setUpApp() {
 export const wait = (ms: number) => act(async () => { await jest.advanceTimersByTimeAsync(ms); });
 export const button = (name: string | RegExp) => screen.getByRole('button', { name });
 export const press = async (name: string | RegExp) => { await fireEvent.press(button(name)); await wait(0); };
+export const tab = async (name: string) => { await fireEvent.press(screen.getByRole('tab', { name })); await wait(0); };
 /** Presses the phone's back button. Returns whether the app handled it. */
 export const phoneBack = async () => {
   let handled: unknown;
@@ -39,7 +40,7 @@ export const phoneBack = async () => {
   return handled;
 };
 
-export async function openApp(player?: { name: string; stars: number }) {
+export async function openApp(player?: { name: string; stars: number; team?: { sport: string; id: string } }) {
   if (player) await AsyncStorage.setItem(KEY, JSON.stringify(player));
   await render(<App />);
   await wait(0);
@@ -49,9 +50,9 @@ export async function openDifficulty() {
   await press('Generic');
 }
 export const savedPlayer = async () => JSON.parse((await AsyncStorage.getItem(KEY)) ?? 'null');
-export const currentQuestion = (): RawQuestion => ALL.find((q) => screen.queryByText(q[0]))!;
-export async function answer(right: boolean) {
-  const q = currentQuestion();
+export const currentQuestion = (from: RawQuestion[] = ALL): RawQuestion => from.find((q) => screen.queryByText(q[0]))!;
+export async function answer(right: boolean, from?: RawQuestion[]) {
+  const q = currentQuestion(from);
   await press(right ? q[1] : q[2]);
   await wait(1300);
 }

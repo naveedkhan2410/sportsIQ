@@ -5,7 +5,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { BackHandler, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { DIFFICULTIES, SPORTS, type Category, type Difficulty, type Sport } from './data/catalog';
+import { DIFFICULTIES, findTeam, SPORTS, type Category, type Difficulty, type Group, type Sport, type Topic } from './data/catalog';
 import { buildQuiz, countCorrect, QUESTIONS_PER_QUIZ, type Answer, type Question } from './game/quiz';
 import { CategoryScreen } from './screens/CategoryScreen';
 import { DifficultyScreen } from './screens/DifficultyScreen';
@@ -15,13 +15,14 @@ import { NameScreen } from './screens/NameScreen';
 import { QuizScreen } from './screens/QuizScreen';
 import { ResultScreen } from './screens/ResultScreen';
 import { SportScreen } from './screens/SportScreen';
+import { TeamScreen } from './screens/TeamScreen';
 import { loadPlayer, savePlayer, type Player } from './services/player';
 import { getQuestions } from './services/questions';
 import { color } from './theme';
 
-type Step = 'sport' | 'category' | 'difficulty' | 'name' | 'loading' | 'offline' | 'empty' | 'quiz' | 'result';
+type Step = 'sport' | 'category' | 'team' | 'difficulty' | 'name' | 'loading' | 'offline' | 'empty' | 'quiz' | 'result';
 const BACK: Record<Step, Step | null> = {
-  sport: null, category: 'sport', difficulty: 'category', name: 'difficulty', loading: 'difficulty',
+  sport: null, category: 'sport', team: 'category', difficulty: 'category', name: 'difficulty', loading: 'difficulty',
   offline: 'difficulty', empty: 'difficulty', quiz: 'difficulty', result: 'difficulty',
 };
 
@@ -36,7 +37,11 @@ export default function App() {
   const [saved, setSaved] = useState<'loading' | 'ready' | 'failed'>('loading');
   const [step, setStep] = useState<Step>('sport');
   const [sport, setSport] = useState<Sport>(SPORTS[0]);
-  const [category, setCategory] = useState<Category>(SPORTS[0].categories[0]);
+  const [group, setGroup] = useState<Group['id']>('international');
+  const [category, setCategory] = useState<Category>(SPORTS[0].generic);
+  const [topic, setTopic] = useState<Topic>(SPORTS[0].generic);
+  // Where the topic was picked: the category tiles, a list of teams, or the shortcut on the first screen.
+  const [pickedFrom, setPickedFrom] = useState<Step>('category');
   const [difficulty, setDifficulty] = useState<Difficulty>('easy');
   const [game, setGame] = useState<Game | null>(null);
   // Goes up on every move, so questions that arrive after the player has moved on are ignored.
@@ -58,18 +63,26 @@ export default function App() {
     setStep(to);
   }, []);
 
+  const backStep = step === 'difficulty' ? pickedFrom : BACK[step];
+
   useEffect(() => {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
-      const to = BACK[step];
-      if (!to) return false; // Let Android leave the app.
-      goTo(to);
+      if (!backStep) return false; // Let Android leave the app.
+      goTo(backStep);
       return true;
     });
     return () => sub.remove();
-  }, [step, goTo]);
+  }, [backStep, goTo]);
 
   const updatePlayer = (p: Player) => { setPlayer(p); savePlayer(p); };
   const stars = player?.stars ?? 0;
+  const myTeam = player?.team ? findTeam(player.team.sport, player.team.id) : null;
+
+  const pickTopic = (t: Topic, from: Step) => {
+    setTopic(t);
+    setPickedFrom(from);
+    goTo('difficulty');
+  };
 
   // The name is asked for once, when the player first decides to play.
   const pickDifficulty = (level: Difficulty) => {
@@ -82,7 +95,7 @@ export default function App() {
     goTo('loading');
     const request = move.current;
     try {
-      const raw = await getQuestions(sport.id, category.id, level);
+      const raw = await getQuestions(sport.id, topic.id, level);
       if (request !== move.current) return;
       if (raw.length < QUESTIONS_PER_QUIZ) return goTo('empty');
       setGame({ id: request, difficulty: level, questions: buildQuiz(raw), answers: [] });
@@ -95,7 +108,10 @@ export default function App() {
   const finish = (played: Game, answers: Answer[]) => {
     setGame({ ...played, answers });
     const earned = countCorrect(played.questions, answers) * starsFor(played.difficulty);
-    if (player) updatePlayer({ ...player, stars: player.stars + earned });
+    if (player) {
+      const team = findTeam(sport.id, topic.id) ? { sport: sport.id, id: topic.id } : player.team;
+      updatePlayer({ ...player, stars: player.stars + earned, team });
+    }
     goTo('result');
   };
 
@@ -110,29 +126,43 @@ export default function App() {
         />
       );
     }
-    const back = () => goTo(BACK[step] ?? 'sport');
+    const back = () => goTo(backStep ?? 'sport');
     const otherCategory = { label: 'Change category', onPress: () => goTo('category') };
     switch (step) {
       case 'sport':
         return (
-          <SportScreen name={player?.name} stars={stars} onPick={(id) => { setSport(SPORTS.find((s) => s.id === id)!); goTo('category'); }} />
+          <SportScreen
+            name={player?.name} stars={stars} team={myTeam?.team}
+            onPick={(id) => { setSport(SPORTS.find((s) => s.id === id)!); setGroup('international'); goTo('category'); }}
+            onTeam={() => { if (myTeam) { setSport(myTeam.sport); pickTopic(myTeam.team, 'sport'); } }}
+          />
         );
       case 'category':
         return (
-          <CategoryScreen sport={sport} stars={stars} onBack={back} onPick={(c) => { setCategory(c); goTo('difficulty'); }} />
+          <CategoryScreen
+            sport={sport} stars={stars} group={group} onGroup={setGroup} onBack={back}
+            onPick={(c) => { setCategory(c); if (c.teams) goTo('team'); else pickTopic(c, 'category'); }}
+          />
+        );
+      case 'team':
+        return (
+          <TeamScreen
+            sport={sport} category={category} stars={stars} onBack={back}
+            onAll={() => pickTopic(category, 'team')} onTeam={(t) => pickTopic(t, 'team')}
+          />
         );
       case 'difficulty':
-        return <DifficultyScreen sport={sport} category={category} stars={stars} onBack={back} onPick={pickDifficulty} />;
+        return <DifficultyScreen sport={sport} topic={topic} stars={stars} onBack={back} onPick={pickDifficulty} />;
       case 'name':
         return (
           <NameScreen sport={sport.id} onBack={back} onDone={(name) => { updatePlayer({ name, stars: 0 }); start(difficulty); }} />
         );
       case 'loading':
-        return <LoadingScreen sport={sport.id} title={category.name} onBack={back} />;
+        return <LoadingScreen sport={sport.id} title={topic.name} onBack={back} />;
       case 'offline':
         return (
           <MessageScreen
-            sport={sport.id} title={category.name} onBack={back}
+            sport={sport.id} title={topic.name} onBack={back}
             message="The questions didn't load. Check your internet connection, then try again."
             actions={[{ label: 'Try again', onPress: () => start(difficulty) }, otherCategory]}
           />
@@ -140,7 +170,7 @@ export default function App() {
       case 'empty':
         return (
           <MessageScreen
-            sport={sport.id} title={category.name} onBack={back}
+            sport={sport.id} title={topic.name} onBack={back}
             message="This quiz doesn't have enough questions yet. Pick another category or difficulty."
             actions={[otherCategory, { label: 'Change difficulty', onPress: () => goTo('difficulty') }]}
           />
@@ -148,14 +178,14 @@ export default function App() {
       case 'quiz':
         return game && (
           <QuizScreen
-            key={game.id} sport={sport} category={category} questions={game.questions}
+            key={game.id} sport={sport} topic={topic} questions={game.questions}
             onBack={back} onFinish={(answers) => finish(game, answers)}
           />
         );
       case 'result':
         return game && (
           <ResultScreen
-            sport={sport} category={category} questions={game.questions} answers={game.answers}
+            sport={sport} questions={game.questions} answers={game.answers}
             earned={countCorrect(game.questions, game.answers) * starsFor(game.difficulty)} total={stars}
             onAgain={() => start(game.difficulty)}
             onDifficulty={() => goTo('difficulty')}

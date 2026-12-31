@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import Svg, { Circle, Ellipse, G, Line, Path, Rect, Text } from 'react-native-svg';
+import { ShirtArt } from './Shirt';
 import type { SportId } from '../../data/catalog';
 import { color, font } from '../../theme';
 
@@ -105,21 +106,14 @@ export const CATEGORY_LOOK: Record<SportId, Record<string, Look>> = {
         </>
       ),
     },
-    ashes: { // The urn
-      face: '#F0C08F', edge: '#A3683A',
+    teams: { // Two sides facing each other
+      face: '#F5B3CF', edge: '#A55A7C',
       art: (
         <>
-          <Path d="M20 24Q6 22 9 34Q11 42 22 42M44 24Q58 22 55 34Q53 42 42 42" {...line} fill="none" strokeWidth={4} />
-          <Path d="M19 20H45Q48 40 36 48V53H28V48Q16 40 19 20Z" fill="#B9683C" {...line} />
-          <Path d="M20 28H44V37H20Z" fill={CHALK} {...line} strokeWidth={2.5} />
-          <Path d="M17 20Q19 11 28 11V6H36V11Q45 11 47 20Z" fill="#B9683C" {...line} />
-          <Rect x={20} y={53} width={24} height={7} rx={2} fill={INK} {...line} />
+          <G transform="translate(-3 -2) scale(0.72)"><ShirtArt main="#1D6FD1" trim="#FF9A3D" /></G>
+          <G transform="translate(21 19) scale(0.72)"><ShirtArt main="#FFCD1F" trim="#0B6B45" /></G>
         </>
       ),
-    },
-    bgt: { // The trophy
-      face: '#F5B3CF', edge: '#A55A7C',
-      art: <Trophy />,
     },
   },
   football: {
@@ -133,7 +127,7 @@ export const CATEGORY_LOOK: Record<SportId, Record<string, Look>> = {
         </>
       ),
     },
-    international: { // The world
+    worldcup: { // The world
       face: '#93D3F2', edge: '#3D7FA3',
       art: (
         <>
@@ -141,6 +135,23 @@ export const CATEGORY_LOOK: Record<SportId, Record<string, Look>> = {
           <Path d="M14 17Q24 9 31 15Q34 22 26 26Q26 34 19 35Q9 30 9 26ZM38 31Q50 25 56 33Q55 45 45 52Q38 48 40 41Q34 37 38 31Z" fill="#7BD389" {...line} strokeWidth={2.5} />
           <Ellipse cx={32} cy={32} rx={12} ry={27} {...line} strokeWidth={1.8} fill="none" opacity={0.4} />
           <Line x1={5} y1={32} x2={59} y2={32} {...line} strokeWidth={1.8} opacity={0.4} />
+        </>
+      ),
+    },
+    euros: { // A gold cup
+      face: '#F5B3CF', edge: '#A55A7C',
+      art: <Trophy />,
+    },
+    copa: { // The sun of the south
+      face: '#A8DE8C', edge: '#568A3B',
+      art: (
+        <>
+          {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((a) => (
+            <Path key={a} d="M27 14L32 1L37 14Z" transform={`rotate(${a} 32 32)`} fill={GOLD} {...line} strokeWidth={2.5} />
+          ))}
+          <Circle cx={32} cy={32} r={18} fill={CHALK} {...line} />
+          <Path d="M32 24L39 29.2L36.4 37.5H27.6L25 29.2Z" fill={INK} {...line} strokeWidth={2} />
+          <Path d="M32 24V15M39 29.2L48 26M36.4 37.5L42 45M27.6 37.5L22 45M25 29.2L16 26" {...line} strokeWidth={2.5} />
         </>
       ),
     },
@@ -171,9 +182,7 @@ export const CATEGORY_LOOK: Record<SportId, Record<string, Look>> = {
       face: '#8FE0B8', edge: '#3C8D66',
       art: (
         <>
-          <Path d="M21 6L4 17L11 32L18 28V58H46V28L53 32L60 17L43 6Q32 17 21 6Z" fill={RED} {...line} />
-          <Path d="M4 17L11 32L18 28V16ZM60 17L53 32L46 28V16Z" fill={CHALK} {...line} />
-          <Path d="M21 6Q32 17 43 6" stroke={CHALK} strokeWidth={4} fill="none" />
+          <ShirtArt main={RED} trim={CHALK} />
           <Text x={32} y={47} fontFamily={font.display} fontSize={25} fill={CHALK} textAnchor="middle">9</Text>
         </>
       ),

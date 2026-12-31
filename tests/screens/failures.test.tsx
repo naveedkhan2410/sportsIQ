@@ -46,7 +46,7 @@ test.each([0, 4])('%i questions shows a message instead of crashing', async (cou
   await press(/^Easy/);
   expect(screen.getByText(/doesn't have enough questions/)).toBeTruthy();
   await press('Change category');
-  expect(button('IPL')).toBeTruthy();
+  expect(button('Tests')).toBeTruthy();
 });
 
 test('a slow load says so, and going back cancels it', async () => {

@@ -1,6 +1,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import type { SportId } from '../data/catalog';
 
-export type Player = { name: string; stars: number };
+/** team is the last team the player finished a quiz on, offered as a shortcut on the first screen. */
+export type Player = { name: string; stars: number; team?: { sport: SportId; id: string } };
 const KEY = 'sportsiq.player.v1';
 
 /**

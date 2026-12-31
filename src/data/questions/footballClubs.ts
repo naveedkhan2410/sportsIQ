@@ -1,0 +1,188 @@
+import type { SportQuestions } from './types';
+
+export const footballClubQuestions: SportQuestions = {
+  'epl-mun': {
+    easy: [
+      ["What is Manchester United's nickname?", 'The Red Devils', 'The Reds', 'The Gunners', 'The Citizens'],
+      ["What is United's stadium called?", 'Old Trafford', 'Etihad Stadium', 'Anfield', 'Elland Road'],
+      ['Who managed United from 1986 to 2013?', 'Alex Ferguson', 'Matt Busby', 'Ron Atkinson', 'David Moyes'],
+      ['In which year did United win the Treble?', '1999', '1994', '2003', '2008'],
+      ["What is the colour of United's home shirt?", 'Red', 'Blue', 'White', 'Yellow'],
+    ],
+    medium: [
+      ['Who did United beat in the 2008 Champions League final?', 'Chelsea', 'Barcelona', 'Bayern Munich', 'Juventus'],
+      ['How many league titles did Alex Ferguson win at United?', '13', '9', '11', '15'],
+      ["Who is United's record goalscorer, with 253?", 'Wayne Rooney', 'Bobby Charlton', 'Denis Law', 'Ryan Giggs'],
+      ['Which club did United buy Eric Cantona from?', 'Leeds United', 'Marseille', 'Auxerre', 'Arsenal'],
+      ['Who managed United to the 1968 European Cup?', 'Matt Busby', 'Alex Ferguson', 'Tommy Docherty', 'Jimmy Murphy'],
+    ],
+    high: [
+      ["What was the club's original name?", 'Newton Heath', 'Ardwick', 'Salford United', 'Trafford Park'],
+      ['Who did United beat in the 1968 European Cup final?', 'Benfica', 'Real Madrid', 'AC Milan', 'Ajax'],
+      ['In which year was the Munich air disaster?', '1958', '1955', '1961', '1964'],
+      ['Who did United beat in the 2017 Europa League final?', 'Ajax', 'Celta Vigo', 'Sevilla', 'Marseille'],
+      ['How many games did Ryan Giggs play for United?', '963', '758', '842', '1,002'],
+    ],
+  },
+  'epl-mci': {
+    easy: [
+      ["What is Manchester City's stadium called?", 'Etihad Stadium', 'Old Trafford', 'Emirates Stadium', 'Goodison Park'],
+      ["What is the colour of City's home shirt?", 'Sky blue', 'Red', 'White', 'Claret'],
+      ['Who managed City to the 2023 Treble?', 'Pep Guardiola', 'Roberto Mancini', 'Manuel Pellegrini', 'Mikel Arteta'],
+      ['Which country does Erling Haaland play for?', 'Norway', 'Sweden', 'Denmark', 'Iceland'],
+      ["Who are City's local rivals?", 'Manchester United', 'Liverpool', 'Leeds United', 'Everton'],
+    ],
+    medium: [
+      ['Who scored the winner in the 2023 Champions League final?', 'Rodri', 'Erling Haaland', 'Kevin De Bruyne', 'Phil Foden'],
+      ["What was City's ground before the Etihad?", 'Maine Road', 'Burnden Park', 'Hyde Road', 'The Dell'],
+      ['How many goals did Sergio Agüero score for City?', '260', '184', '221', '287'],
+      ['How many league goals did Haaland score in 2022–23?', '36', '30', '33', '41'],
+      ['Who managed City to the 2012 league title?', 'Roberto Mancini', 'Mark Hughes', 'Manuel Pellegrini', 'Pep Guardiola'],
+    ],
+    high: [
+      ["What was the club's first name, in 1880?", "St Mark's", 'Newton Heath', 'Dial Square', "St Domingo's"],
+      ["Who did City beat in the 1970 Cup Winners' Cup final?", 'Górnik Zabrze', 'Schalke 04', 'Roma', 'Anderlecht'],
+      ['In which year did City move to their current stadium?', '2003', '1999', '2008', '2011'],
+      ['Which goalkeeper played on with a broken neck in the 1956 FA Cup final?', 'Bert Trautmann', 'Frank Swift', 'Joe Corrigan', 'Harry Dowd'],
+      ['Who scored inside 13 seconds of the 2023 FA Cup final?', 'İlkay Gündoğan', 'Erling Haaland', 'Jack Grealish', 'Bernardo Silva'],
+    ],
+  },
+  'epl-liv': {
+    easy: [
+      ["What is Liverpool's anthem?", "You'll Never Walk Alone", 'Glory Glory', 'Blue Moon', "I'm Forever Blowing Bubbles"],
+      ['What is the famous stand at Anfield called?', 'The Kop', 'The Shed', 'The Stretford End', 'The North Bank'],
+      ['Which country does Mohamed Salah play for?', 'Egypt', 'Morocco', 'Algeria', 'Tunisia'],
+      ["Who are Liverpool's city rivals?", 'Everton', 'Manchester United', 'Tranmere', 'Burnley'],
+      ["What is the colour of Liverpool's home shirt?", 'Red', 'Blue', 'White', 'Black'],
+    ],
+    medium: [
+      ['Who did Liverpool beat in the 2019 Champions League final?', 'Tottenham', 'Barcelona', 'Ajax', 'Real Madrid'],
+      ['Who managed Liverpool to the 2019–20 league title?', 'Jürgen Klopp', 'Brendan Rodgers', 'Rafael Benítez', 'Arne Slot'],
+      ['Which team did Liverpool beat 4–0 to reach the 2019 final?', 'Barcelona', 'Bayern Munich', 'Porto', 'Roma'],
+      ['Who captained Liverpool in the 2005 Champions League final?', 'Steven Gerrard', 'Jamie Carragher', 'Sami Hyypiä', 'Xabi Alonso'],
+      ['Which goalkeeper was the shoot-out hero in 2005?', 'Jerzy Dudek', 'Pepe Reina', 'Sander Westerveld', 'Chris Kirkland'],
+    ],
+    high: [
+      ["Who is Liverpool's record goalscorer, with 346?", 'Ian Rush', 'Kenny Dalglish', 'Roger Hunt', 'Robbie Fowler'],
+      ['Who did Liverpool beat in the 1977 European Cup final?', 'Borussia Mönchengladbach', 'Bayern Munich', 'Club Brugge', 'Roma'],
+      ['Who took over from Bill Shankly in 1974?', 'Bob Paisley', 'Joe Fagan', 'Kenny Dalglish', 'Ronnie Moran'],
+      ['Who managed Liverpool to the 2024–25 league title?', 'Arne Slot', 'Jürgen Klopp', 'Xabi Alonso', 'Steven Gerrard'],
+      ['In which year was the club founded?', '1892', '1878', '1886', '1901'],
+    ],
+  },
+  'epl-ars': {
+    easy: [
+      ["What is Arsenal's stadium called?", 'Emirates Stadium', 'Stamford Bridge', 'Wembley', 'London Stadium'],
+      ['Who managed Arsenal from 1996 to 2018?', 'Arsène Wenger', 'George Graham', 'Unai Emery', 'Mikel Arteta'],
+      ["Who are Arsenal's north London rivals?", 'Tottenham', 'Chelsea', 'West Ham', 'Fulham'],
+      ["What is on Arsenal's badge?", 'A cannon', 'A lion', 'A cockerel', 'A ship'],
+      ["What colour are the sleeves on Arsenal's red home shirt?", 'White', 'Red', 'Blue', 'Gold'],
+    ],
+    medium: [
+      ["Who is Arsenal's record goalscorer, with 228?", 'Thierry Henry', 'Ian Wright', 'Dennis Bergkamp', 'Robin van Persie'],
+      ["What was Arsenal's ground before the Emirates?", 'Highbury', 'White Hart Lane', 'Upton Park', 'Craven Cottage'],
+      ['Who beat Arsenal in the 2006 Champions League final?', 'Barcelona', 'Real Madrid', 'AC Milan', 'Liverpool'],
+      ["How many league games did Arsenal's unbeaten run last, up to 2004?", '49', '38', '42', '55'],
+      ['Which country did Dennis Bergkamp play for?', 'Netherlands', 'Belgium', 'Denmark', 'Germany'],
+    ],
+    high: [
+      ["What was the club's original name?", 'Dial Square', 'Newton Heath', 'Thames Ironworks', "St Mark's"],
+      ['Who scored the goal that won the 1989 title at Anfield?', 'Michael Thomas', 'Alan Smith', 'Paul Merson', 'David Rocastle'],
+      ["Who did Arsenal beat in the 1994 Cup Winners' Cup final?", 'Parma', 'Sampdoria', 'Real Zaragoza', 'Benfica'],
+      ['Which manager made Arsenal champions in 1931 and 1933?', 'Herbert Chapman', 'George Allison', 'Tom Whittaker', 'Bertie Mee'],
+      ['In which year was the club founded?', '1886', '1878', '1892', '1905'],
+    ],
+  },
+  'epl-che': {
+    easy: [
+      ["What is Chelsea's stadium called?", 'Stamford Bridge', 'Craven Cottage', 'Selhurst Park', 'Emirates Stadium'],
+      ["What is Chelsea's nickname?", 'The Blues', 'The Hammers', 'The Eagles', 'The Toffees'],
+      ['Who managed Chelsea to the 2005 league title?', 'José Mourinho', 'Claudio Ranieri', 'Carlo Ancelotti', 'Antonio Conte'],
+      ['Which country did Didier Drogba play for?', 'Ivory Coast', 'Ghana', 'Senegal', 'Cameroon'],
+      ['Which city is Chelsea in?', 'London', 'Birmingham', 'Liverpool', 'Bristol'],
+    ],
+    medium: [
+      ["Who scored Chelsea's late equaliser in the 2012 Champions League final?", 'Didier Drogba', 'Frank Lampard', 'Fernando Torres', 'Juan Mata'],
+      ['Who did Chelsea beat in the 2021 Champions League final?', 'Manchester City', 'Real Madrid', 'Paris Saint-Germain', 'Bayern Munich'],
+      ['Who scored the winner in the 2021 final?', 'Kai Havertz', 'Mason Mount', 'Timo Werner', 'Christian Pulisic'],
+      ["Who is Chelsea's record goalscorer, with 211?", 'Frank Lampard', 'Didier Drogba', 'Bobby Tambling', 'Kerry Dixon'],
+      ['Who was in charge when Chelsea won the 2012 Champions League?', 'Roberto Di Matteo', 'André Villas-Boas', 'Rafael Benítez', 'Guus Hiddink'],
+    ],
+    high: [
+      ['In which year was the club founded?', '1905', '1886', '1892', '1912'],
+      ['In which year did Chelsea first win the league?', '1955', '1948', '1962', '1970'],
+      ['Who scored in the first minute of the 1997 FA Cup final?', 'Roberto Di Matteo', 'Gianfranco Zola', 'Eddie Newton', 'Mark Hughes'],
+      ["Who did Chelsea beat in the 1971 Cup Winners' Cup final?", 'Real Madrid', 'Barcelona', 'Juventus', 'Rangers'],
+      ['How many league goals did Chelsea let in during 2004–05?', '15', '19', '22', '26'],
+    ],
+  },
+  'liga-rma': {
+    easy: [
+      ["What is the colour of Real Madrid's home shirt?", 'White', 'Red', 'Blue', 'Yellow'],
+      ["What is Real Madrid's nickname?", 'Los Blancos', 'Los Rojos', 'Los Leones', 'Los Azules'],
+      ["Who are Real Madrid's city rivals?", 'Atlético Madrid', 'Barcelona', 'Sevilla', 'Valencia'],
+      ['Which club did Real buy Cristiano Ronaldo from in 2009?', 'Manchester United', 'Sporting CP', 'Juventus', 'Porto'],
+      ["Which number did Cristiano Ronaldo make famous at Real?", '7', '9', '10', '11'],
+    ],
+    medium: [
+      ['Who did Real beat in the 2014 Champions League final?', 'Atlético Madrid', 'Bayern Munich', 'Juventus', 'Liverpool'],
+      ['Who coached Real to three Champions Leagues in a row?', 'Zinedine Zidane', 'Carlo Ancelotti', 'José Mourinho', 'Vicente del Bosque'],
+      ['Who scored the 93rd-minute equaliser in the 2014 final?', 'Sergio Ramos', 'Gareth Bale', 'Cristiano Ronaldo', 'Karim Benzema'],
+      ['What role did Santiago Bernabéu hold when the stadium was built?', 'President', 'Architect', 'Goalkeeper', 'Mayor'],
+      ["What is Real's tenth European Cup known as?", 'La Décima', 'La Copa', 'La Final', 'La Quinta'],
+    ],
+    high: [
+      ['How many of the first European Cups did Real win in a row?', '5', '3', '4', '6'],
+      ['In which year was the club founded?', '1902', '1892', '1899', '1910'],
+      ['Who did Real beat 7–3 in the 1960 European Cup final?', 'Eintracht Frankfurt', 'Reims', 'Fiorentina', 'Barcelona'],
+      ['Who scored four goals in the 1960 final?', 'Ferenc Puskás', 'Alfredo Di Stéfano', 'Francisco Gento', 'Raymond Kopa'],
+      ['How many goals did Cristiano Ronaldo score for Real?', '450', '389', '412', '501'],
+    ],
+  },
+  'liga-bar': {
+    easy: [
+      ["What are the colours of Barcelona's home shirt?", 'Blue and red', 'Red and white', 'White and gold', 'Blue and white'],
+      ["What is Barcelona's academy called?", 'La Masia', 'La Fábrica', 'Clairefontaine', 'Carrington'],
+      ['Which country does Lionel Messi play for?', 'Argentina', 'Spain', 'Brazil', 'Uruguay'],
+      ["What does the motto 'Més que un club' mean?", 'More than a club', 'One club, one city', 'Always together', 'Forever first'],
+      ['Which region of Spain is Barcelona in?', 'Catalonia', 'Andalusia', 'Galicia', 'Castile'],
+    ],
+    medium: [
+      ['Who coached Barcelona to the 2009 Treble?', 'Pep Guardiola', 'Frank Rijkaard', 'Luis Enrique', 'Tito Vilanova'],
+      ['Who did Barcelona beat in the 2009 Champions League final?', 'Manchester United', 'Chelsea', 'Arsenal', 'Liverpool'],
+      ['Which team did Barcelona beat 6–1 in their 2017 comeback?', 'Paris Saint-Germain', 'AC Milan', 'Juventus', 'Roma'],
+      ['Which club did Barcelona buy Neymar from?', 'Santos', 'Flamengo', 'São Paulo', 'Palmeiras'],
+      ['How many goals did Messi score for Barcelona?', '672', '545', '608', '730'],
+    ],
+    high: [
+      ['Who founded the club?', 'Joan Gamper', 'Santiago Bernabéu', 'Josep Samitier', 'Josep Núñez'],
+      ['In which year was the club founded?', '1899', '1892', '1902', '1908'],
+      ['Who scored the winner in the 1992 European Cup final?', 'Ronald Koeman', 'Hristo Stoichkov', 'Michael Laudrup', 'José Mari Bakero'],
+      ['Who did Barcelona beat in the 1992 European Cup final?', 'Sampdoria', 'Benfica', 'Marseille', 'Red Star Belgrade'],
+      ['Which stadium hosted the 2011 Champions League final?', 'Wembley', 'Stade de France', 'Olympiastadion', 'San Siro'],
+    ],
+  },
+  'liga-atm': {
+    easy: [
+      ["What are the colours of Atlético's home shirt?", 'Red and white', 'Blue and white', 'Black and white', 'Green and white'],
+      ['Which city are Atlético from?', 'Madrid', 'Seville', 'Bilbao', 'Valencia'],
+      ['Which Argentine became Atlético coach in 2011?', 'Diego Simeone', 'Mauricio Pochettino', 'Marcelo Bielsa', 'Gerardo Martino'],
+      ["What is Atlético's stadium called?", 'Metropolitano', 'Mestalla', 'Santiago Bernabéu', 'San Mamés'],
+      ["Who are Atlético's city rivals?", 'Real Madrid', 'Barcelona', 'Sevilla', 'Real Betis'],
+    ],
+    medium: [
+      ["Who was Atlético's top league scorer in the 2020–21 title season?", 'Luis Suárez', 'João Félix', 'Antoine Griezmann', 'Ángel Correa'],
+      ["What was Atlético's ground before 2017?", 'Vicente Calderón', 'La Romareda', 'El Sadar', 'Montjuïc'],
+      ['Who did Atlético beat in the 2018 Europa League final?', 'Marseille', 'Arsenal', 'Fulham', 'Athletic Club'],
+      ["Which striker was nicknamed 'El Niño'?", 'Fernando Torres', 'David Villa', 'Diego Costa', 'Diego Forlán'],
+      ['Who scored both goals in the 2010 Europa League final?', 'Diego Forlán', 'Sergio Agüero', 'José Antonio Reyes', 'Fernando Torres'],
+    ],
+    high: [
+      ['Who beat Atlético in the 1974 European Cup final?', 'Bayern Munich', 'Ajax', 'Celtic', 'Leeds United'],
+      ['Who coached Atlético to the 1996 league and cup double?', 'Radomir Antić', 'Luis Aragonés', 'Javier Clemente', 'Arrigo Sacchi'],
+      ['Who scored the goal at Camp Nou that sealed the 2014 title?', 'Diego Godín', 'Diego Costa', 'Koke', 'Raúl García'],
+      ['In which year was the club founded?', '1903', '1899', '1912', '1920'],
+      ['Who beat Atlético on penalties in the 2016 Champions League final?', 'Real Madrid', 'Bayern Munich', 'Barcelona', 'Chelsea'],
+    ],
+  },
+};
