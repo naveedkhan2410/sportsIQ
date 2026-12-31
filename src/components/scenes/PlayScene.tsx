@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Animated, Easing, StyleSheet, View } from 'react-native';
+import { useEffect, useRef } from 'react';
+import { Animated, Easing, StyleSheet, View } from 'react-native';
 import Svg, { Circle, G, Line, Path, Rect } from 'react-native-svg';
 import type { SportId } from '../../data/catalog';
 import { color } from '../../theme';
+import { useReduceMotion } from '../useReduceMotion';
 
 export type Play = 'ready' | 'right' | 'wrong';
 type Props = { sport: SportId; play: Play };
@@ -14,13 +15,7 @@ export const PLAY_MS = 750;
 /** One question is one play: a penalty in football, a delivery in cricket. */
 export function PlayScene({ sport, play }: Props) {
   const t = useRef(new Animated.Value(0)).current;
-  const [reduceMotion, setReduceMotion] = useState(false);
-
-  useEffect(() => {
-    let live = true;
-    AccessibilityInfo.isReduceMotionEnabled().then((v) => live && setReduceMotion(v));
-    return () => { live = false; };
-  }, []);
+  const reduceMotion = useReduceMotion();
 
   useEffect(() => {
     t.setValue(0);

@@ -5,7 +5,8 @@ export type Category = { id: string; name: string };
 export type Sport = { id: SportId; name: string; categories: Category[] };
 
 // To add a sport: extend SportId, add it here, then give it a theme (src/theme.ts),
-// a play animation (src/components/scenes/PlayScene.tsx) and questions (src/data/questions/).
+// a play animation (src/components/scenes/PlayScene.tsx), a tile for each category
+// (src/components/scenes/Emblem.tsx) and questions (src/data/questions/).
 export const SPORTS: Sport[] = [
   {
     id: 'cricket',
